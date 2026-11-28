@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+/* Forecast chart tokens */
+:root {
+  --fc-pos: #0f766e;
+  --fc-neg: #e11d48;
+  --fc-warn: #d97706;
+  --fc-surface: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fc-pos: #2dd4bf;
+    --fc-neg: #fb7185;
+    --fc-warn: #fbbf24;
+    --fc-surface: #0f172a;
+  }
+}
